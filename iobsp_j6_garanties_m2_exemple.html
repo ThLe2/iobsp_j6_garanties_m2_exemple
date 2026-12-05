@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple commenté — une construction, un devis à reprendre</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 6 — MODULE 2</div><h1>Exemple commenté — une construction, un devis à reprendre</h1><p class="sous">Le dossier de Sandrine et Éric Caron : chiffrer une hypothèque conventionnelle sans se tromper de barème</p></div></header>
+<main class="wrap">
+<p>Le calcul du coût d'une garantie a fait l'objet d'une contestation en formation : les émoluments du notaire avaient été oubliés, puis calculés sur le mauvais barème. Cet exemple reprend le calcul pas à pas, puis montre comment le présenter au client.</p>
+<div class="enc"><span class="t">LA SITUATION</span><p><b>Sandrine et Éric Caron</b> font construire une maison individuelle (CCMI) sur un terrain qu'ils possèdent déjà. Prêt : <b>240 000 €</b> sur <b>240 mois</b>, taux débiteur annuel <b>2,70 %</b>, assurance <b>0,20 %</b> du capital initial par an. Débours retenus : <b>250 €</b>.</p><p><i>Dossier fictif, à usage pédagogique. Les taux sont des valeurs de démonstration, non des conditions de marché.</i></p></div>
+
+<h2>1 · Quelle garantie ?</h2>
+<div class="cols c2"><div><div class="enc al"><span class="t">IMPOSSIBLE</span><p>La garantie du <b>prêteur de deniers</b> : rien n'est acheté, on construit. Le prêt ne paie le prix d'aucun immeuble existant.</p></div></div><div><div class="enc ok"><span class="t">POSSIBLE</span><p>L'<b>hypothèque conventionnelle</b>, qui peut porter sur des immeubles <b>présents ou futurs</b> (art. 2414 du code civil) — ou une caution d'organisme, si le dossier est accepté.</p></div></div></div>
+
+<h2>2 · La mensualité</h2>
+<table><tbody>
+<tr><td><b>Mensualité de crédit</b></td><td>240 000 × i / [1 − (1 + i)<sup>−240</sup>], avec i = 2,70 % / 12</td><td class="n">1 295,28 €</td></tr>
+<tr><td><b>Assurance</b></td><td>240 000 × 0,20 % / 12 (sur capital initial)</td><td class="n">40,00 €</td></tr>
+<tr class="tot"><td>Mensualité totale</td><td></td><td class="n">1 335,28 €</td></tr>
+</tbody></table>
+<p>Le taux débiteur annuel et le coût de l'assurance s'énoncent <b>séparément</b> : les additionner en un « taux global » brouillerait la donnée qui sert à amortir le prêt.</p>
+
+<h2>3 · Le coût complet de la garantie, poste par poste</h2>
+<table><thead><tr><th>Poste</th><th>Calcul</th><th>Montant</th></tr></thead><tbody>
+<tr><td>Émoluments — tranche 1</td><td>6 500 × 1,290 %</td><td class="n">83,85 €</td></tr>
+<tr><td>Émoluments — tranche 2</td><td>10 500 × 0,532 %</td><td class="n">55,86 €</td></tr>
+<tr><td>Émoluments — tranche 3</td><td>43 000 × 0,355 %</td><td class="n">152,65 €</td></tr>
+<tr><td>Émoluments — tranche 4</td><td>180 000 × 0,266 %</td><td class="n">478,80 €</td></tr>
+<tr><td><b>Émoluments TTC</b></td><td>771,16 € HT × 1,20</td><td class="n">925,39 €</td></tr>
+<tr><td>Taxe de publicité foncière</td><td>288 000 × 0,715 % (assiette : par hypothèse, capital + 20 %)</td><td class="n">2 059,20 €</td></tr>
+<tr><td>Contribution de sécurité immobilière</td><td>288 000 × 0,05 % (minimum 8 €)</td><td class="n">144,00 €</td></tr>
+<tr><td>Débours</td><td>forfait</td><td class="n">250,00 €</td></tr>
+<tr class="tot"><td>Coût complet</td><td></td><td class="n">3 378,59 €</td></tr>
+</tbody></table>
+<div class="enc al"><span class="t">LES DEUX ERREURS DE L'ATELIER CONTESTÉ</span><p><b>Oublier les émoluments</b> : le total tomberait à 2 453,20 €, soit près de 1 000 € de moins que la réalité. <b>Prendre le barème de la vente</b> (3,870 % sur la première tranche) : les émoluments seraient environ trois fois trop élevés. Le barème de la vente rémunère l'acte d'achat ; celui des prêts, la garantie.</p></div>
+
+<h2>4 · Ce que vous dites au client</h2>
+<div class="enc ci"><span class="t">FACE CLIENT</span><p>« Pour une construction, la garantie la moins chère — celle du prêteur de deniers — n'est pas possible : elle ne couvre que l'achat d'un bien qui existe déjà. Nous passons donc par une hypothèque conventionnelle. Le notaire vous a parlé de 925 € : ce sont ses émoluments. Le coût complet ajoute une taxe d'environ 2 000 €, une petite contribution et des frais de formalités, soit environ 3 380 €. Une caution d'organisme peut aussi être étudiée : je vous la chiffre si vous le souhaitez. »</p></div>
+
+<h2>5 · Et plus tard ?</h2>
+<p>L'inscription produira effet jusqu'à sa date extrême, au plus un an après la dernière échéance. Si la maison est vendue avant, il faudra une <b>mainlevée</b> : émolument fixe de 150 € HT ici, plus la TVA, les formalités et la contribution de sécurité immobilière. Un simple remboursement anticipé, sans vente, n'impose pas de radiation.</p>
+<p class="src">Sources vérifiées au 04/12/2026 : code civil, art. 2385, 2409 et s., 2414, 2429 (ordonnance n° 2021-1192 du 15 septembre 2021) · code de commerce, art. A. 444-143 · code général des impôts, art. 881 H et 881 M · taxe de publicité foncière : taux légal 0,70 %, 0,715 % frais d'assiette compris (taux de simulation).</p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
